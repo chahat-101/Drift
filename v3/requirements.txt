@@ -1,0 +1,9 @@
+# v3 environment (uv venv, Python 3.11). Install: uv pip install -r requirements.txt
+numpy==2.4.6
+stim==1.16.0
+remotezip==0.12.6
+requests==2.34.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.21
+urllib3==2.8.0

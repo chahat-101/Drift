@@ -1,0 +1,21 @@
+  repeated pattern: d3_at_q10_7/Z/r130 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 0, 1]
+  repeated pattern: d3_at_q2_7/X/r10 block->first-occurrence [0, 1, 2, 3, 4, 5, 2, 3, 8, 9]
+  repeated pattern: d3_at_q4_9/Z/r30 block->first-occurrence [0, 1, 2, 3, 4, 5, 2, 3, 8, 9]
+  repeated pattern: d3_at_q6_11/X/r230 block->first-occurrence [0, 1, 2, 3, 2, 3, 6, 7, 8, 9]
+  repeated pattern: d3_at_q6_11/Z/r250 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 0, 1]
+  repeated pattern: d3_at_q6_11/Z/r50 block->first-occurrence [0, 1, 2, 3, 0, 1, 6, 7, 8, 9]
+  repeated pattern: d3_at_q6_3/Z/r130 block->first-occurrence [0, 1, 2, 3, 4, 5, 4, 5, 8, 9]
+  repeated pattern: d3_at_q6_3/Z/r170 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 2, 3]
+  repeated pattern: d3_at_q6_7/X/r13 block->first-occurrence [0, 1, 2, 3, 2, 3, 6, 7, 8, 9]
+  repeated pattern: d3_at_q6_7/X/r210 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 6, 7]
+  repeated pattern: d3_at_q6_7/Z/r230 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 2, 3]
+  repeated pattern: d3_at_q8_5/Z/r90 block->first-occurrence [0, 1, 2, 3, 4, 5, 0, 1, 8, 9]
+  repeated pattern: d3_at_q8_9/Z/r70 block->first-occurrence [0, 1, 2, 3, 4, 5, 6, 7, 6, 7]
+runs: 420
+(n_blocks, block_lengths, distinct_patterns, each_block_followed_by_complement): n_runs
+  (10, (5000,), 10, True): 407
+  (10, (5000,), 8, True): 13
+distinct block sequences per patch (over its 30 runs): {'d3_at_q10_7': 30, 'd3_at_q2_7': 30, 'd3_at_q4_5': 30, 'd3_at_q4_9': 30, 'd3_at_q6_11': 30, 'd3_at_q6_3': 30, 'd3_at_q6_7': 30, 'd3_at_q8_5': 30, 'd3_at_q8_9': 30, 'd5_at_q4_7': 30, 'd5_at_q6_5': 30, 'd5_at_q6_9': 30, 'd5_at_q8_7': 30, 'd7_at_q6_7': 30}
+distinct block sequences overall: 420 / 420
+m2d d3_at_q6_7/Z/r13: det match True, obs match True, measurements (50000, 113)
+m2d d5_at_q6_5/Z/r13: det match True, obs match True, measurements (50000, 337)

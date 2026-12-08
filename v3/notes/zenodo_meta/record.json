@@ -1,0 +1,166 @@
+{
+ "created": "2024-08-26T23:21:05.605464+00:00",
+ "modified": "2024-08-26T23:21:05.855344+00:00",
+ "id": 13273331,
+ "conceptrecid": "13273330",
+ "doi": "10.5281/zenodo.13273331",
+ "conceptdoi": "10.5281/zenodo.13273330",
+ "doi_url": "https://doi.org/10.5281/zenodo.13273331",
+ "metadata": {
+  "title": "Data for \"Quantum error correction below the surface code threshold\"",
+  "doi": "10.5281/zenodo.13273331",
+  "publication_date": "2024-08-26",
+  "description": "<p>Datasets of the surface code and repetition code memory experiments executed on Google's quantum processor.</p>\n<p>See README at the root of each zip archive for detailed description of each dataset.</p>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Google Quantum AI",
+    "affiliation": null
+   }
+  ],
+  "keywords": [
+   "quantum error correction",
+   "qec",
+   "surface code",
+   "repetition code",
+   "google quantum ai"
+  ],
+  "related_identifiers": [
+   {
+    "identifier": "10.1038/s41586-022-05434-1",
+    "relation": "cites",
+    "resource_type": "publication-article",
+    "scheme": "doi"
+   },
+   {
+    "identifier": "10.1038/s41586-021-03588-y",
+    "relation": "cites",
+    "resource_type": "publication-article",
+    "scheme": "doi"
+   }
+  ],
+  "dates": [
+   {
+    "type": "collected",
+    "description": "surface code datasets"
+   },
+   {
+    "type": "collected",
+    "description": "repetition code dataset"
+   }
+  ],
+  "version": "1.0.0",
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "13273330"
+     }
+    }
+   ]
+  }
+ },
+ "title": "Data for \"Quantum error correction below the surface code threshold\"",
+ "links": {
+  "self": "https://zenodo.org/api/records/13273331",
+  "self_html": "https://zenodo.org/records/13273331",
+  "preview_html": "https://zenodo.org/records/13273331?preview=1",
+  "doi": "https://doi.org/10.5281/zenodo.13273331",
+  "self_doi": "https://doi.org/10.5281/zenodo.13273331",
+  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13273331",
+  "reserve_doi": "https://zenodo.org/api/records/13273331/draft/pids/doi",
+  "parent": "https://zenodo.org/api/records/13273330",
+  "parent_html": "https://zenodo.org/records/13273330",
+  "parent_doi": "https://doi.org/10.5281/zenodo.13273330",
+  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13273330",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:13273331/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:13273331/sequence/default",
+  "files": "https://zenodo.org/api/records/13273331/files",
+  "media_files": "https://zenodo.org/api/records/13273331/media-files",
+  "latest": "https://zenodo.org/api/records/13273331/versions/latest",
+  "latest_html": "https://zenodo.org/records/13273331/latest",
+  "versions": "https://zenodo.org/api/records/13273331/versions",
+  "draft": "https://zenodo.org/api/records/13273331/draft",
+  "access_links": "https://zenodo.org/api/records/13273331/access/links",
+  "access_grants": "https://zenodo.org/api/records/13273331/access/grants",
+  "access_users": "https://zenodo.org/api/records/13273331/access/users",
+  "access_request": "https://zenodo.org/api/records/13273331/access/request",
+  "access": "https://zenodo.org/api/records/13273331/access",
+  "communities": "https://zenodo.org/api/records/13273331/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/13273331/communities-suggestions",
+  "request_deletion": "https://zenodo.org/api/records/13273331/request-deletion",
+  "file_modification": "https://zenodo.org/api/records/13273331/file-modification",
+  "quota_increase": "https://zenodo.org/api/records/13273331/quota-increase",
+  "requests": "https://zenodo.org/api/records/13273331/requests"
+ },
+ "updated": "2024-08-26T23:21:05.855344+00:00",
+ "recid": "13273331",
+ "revision": 4,
+ "files": [
+  {
+   "id": "52eed37c-24c6-4afa-a4c7-28bc0b672eef",
+   "key": "google_105Q_surface_code_d3_d5_d7.zip",
+   "size": 5716907033,
+   "checksum": "md5:21fa6ad35b395d838ebcdbc92e364a12",
+   "links": {
+    "self": "https://zenodo.org/api/records/13273331/files/google_105Q_surface_code_d3_d5_d7.zip/content"
+   }
+  },
+  {
+   "id": "07250734-4ad5-4e3e-8df7-86e20850d155",
+   "key": "google_72Q_surface_code_d3_d5_set2.zip",
+   "size": 11624820286,
+   "checksum": "md5:cb331869b9fe7e95d6ec9c945d5278a6",
+   "links": {
+    "self": "https://zenodo.org/api/records/13273331/files/google_72Q_surface_code_d3_d5_set2.zip/content"
+   }
+  },
+  {
+   "id": "226981ac-6496-4acb-b25c-2b0e88e81df2",
+   "key": "google_72Q_repetition_code_d29.zip",
+   "size": 65033044069,
+   "checksum": "md5:12c2cc1e5a924c273342b2cb5654394d",
+   "links": {
+    "self": "https://zenodo.org/api/records/13273331/files/google_72Q_repetition_code_d29.zip/content"
+   }
+  },
+  {
+   "id": "afb5e46e-d81e-4747-9ae7-afdf2d479c50",
+   "key": "google_72Q_surface_code_d3_d5_set1.zip",
+   "size": 30152649005,
+   "checksum": "md5:7875d0fa37fab89e37cf5cd305114cef",
+   "links": {
+    "self": "https://zenodo.org/api/records/13273331/files/google_72Q_surface_code_d3_d5_set1.zip/content"
+   }
+  }
+ ],
+ "swh": {},
+ "owners": [
+  {
+   "id": "1118206"
+  }
+ ],
+ "status": "published",
+ "stats": {
+  "downloads": 160772,
+  "unique_downloads": 7679,
+  "views": 8732,
+  "unique_views": 8088,
+  "version_downloads": 160772,
+  "version_unique_downloads": 7679,
+  "version_unique_views": 8088,
+  "version_views": 8732
+ },
+ "state": "done",
+ "submitted": true
+}

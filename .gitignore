@@ -21,3 +21,6 @@ results/**
 data/*_x5/*
 !data/*_x5/manifest.json
 *.tgz
+data/*_x5/
+v3/notes/zenodo_meta/*/files/
+v3/notes/zenodo_meta/google_72Q_surface_code_d3_d5_set1/

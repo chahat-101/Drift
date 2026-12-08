@@ -1,0 +1,35 @@
+experiments (metadata.json): 420
+metadata keys: ['basis', 'data_qubit_coords', 'distance', 'meas_qubit_coords', 'rounds', 'shots']
+
+== d=3: 270 runs, 9 patches ['d3_at_q10_7', 'd3_at_q2_7', 'd3_at_q4_5', 'd3_at_q4_9', 'd3_at_q6_11', 'd3_at_q6_3', 'd3_at_q6_7', 'd3_at_q8_5', 'd3_at_q8_9']
+   rounds: [1, 10, 13, 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250]
+   shots per run: {50000: 270} -> 2000-shot windows per run: [25] (remainder [0])
+   runs per (patch, basis, rounds): {1: 270}
+   runs per (basis, rounds) pooled over patches: [9]
+   total shots: 13500000
+
+== d=5: 120 runs, 4 patches ['d5_at_q4_7', 'd5_at_q6_5', 'd5_at_q6_9', 'd5_at_q8_7']
+   rounds: [1, 10, 13, 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250]
+   shots per run: {50000: 120} -> 2000-shot windows per run: [25] (remainder [0])
+   runs per (patch, basis, rounds): {1: 120}
+   runs per (basis, rounds) pooled over patches: [4]
+   total shots: 6000000
+
+== d=7: 30 runs, 1 patches ['d7_at_q6_7']
+   rounds: [1, 10, 13, 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250]
+   shots per run: {50000: 30} -> 2000-shot windows per run: [25] (remainder [0])
+   runs per (patch, basis, rounds): {1: 30}
+   runs per (basis, rounds) pooled over patches: [1]
+   total shots: 1500000
+
+bytes per shot (size / shots), must be integer for b8:
+  detection_events.b8: {(3, 1): 18, (3, 10): 18, (3, 13): 18, (3, 30): 18, (3, 50): 18, (3, 70): 18, (3, 90): 18, (3, 110): 18, (3, 130): 18, (3, 150): 18, (3, 170): 18, (3, 190): 18} ...
+  measurements.b8: {(3, 3): 18, (3, 12): 18, (3, 15): 18, (3, 32): 18, (3, 52): 18, (3, 72): 18, (3, 92): 18, (3, 112): 18, (3, 132): 18, (3, 152): 18, (3, 172): 18, (3, 192): 18} ...
+  sweep_bits.b8: {(3, 2): 270, (5, 4): 120, (7, 7): 30}
+  obs_flips_actual.b8: {(3, 1): 270, (5, 1): 120, (7, 1): 30}
+  non-integer: 0
+
+zip entry date_time of raw shot files (detection_events.b8):
+  min 2024-08-16T20:46:38  max 2024-08-16T20:49:40  distinct 90
+  per hour: {'2024-08-16T20': 420}
+  runs whose 4 shot files share one timestamp: 417/420
