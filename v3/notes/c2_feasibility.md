@@ -1,7 +1,9 @@
 # C2 feasibility: the 72Q "16 times over 15 hours" series
 
 Date 2026-12-08. Inspection only: README text, file listings, file sizes and the paper.
-**No data was downloaded and no drift or rate statistic was computed.**
+**Updated 2026-12-09:** the C2 subset of set1 is now on the VM and passed structure checks
+(see "Structure checks on the C2 subset" below).
+**No drift or rate statistic has been computed.**
 
 ## Sources
 
@@ -12,6 +14,8 @@ Date 2026-12-08. Inspection only: README text, file listings, file sizes and the
     Only its `files/` extraction is partial (144 `metadata.json`).
 - `scripts/summarize_72q.py` → `notes/zenodo_meta/google_72Q_surface_code_d3_d5_set1/summary.txt`.
 - Paper: arXiv:2408.13687v1 (main text p. 4; SI Table S2 p. 13; SI Fig. S2 caption p. 14).
+- 2026-12-09: the extracted C2 subset (`~/data/google_qec/72q/`), checked with
+  `scripts/c2_structure.py` → `notes/c2_structure_set1.txt`.
 
 ## Which zip: `google_72Q_surface_code_d3_d5_set1.zip` (30.2 GB)
 
@@ -123,14 +127,75 @@ Whether the centre d=3 was part of Fig. 2e is not stated.
    effects; decide whether patches are analysed separately or pooled.
 4. **Within-sample time smear.** Matching on (patch, basis, rounds) gives equal circuits, but not
    equal times inside the hour.
-5. **Within-run structure:** check whether the 72Q sweep bits form 10 × 5,000 complement blocks as
-   in 105Q before reusing the C1 half-block code. Possibly use C1's within-run results as the
-   "fast" noise floor.
+5. **Within-run structure:** checked on 2026-12-09. Every run has 10 contiguous 5,000-shot
+   complement blocks, as in 105Q, so the C1 half-block code applies unchanged. Possibly use C1's
+   within-run results as the "fast" noise floor.
 6. **Patch set:** decide whether to include the centre `d3_at_q5_5`, which may not be in Fig. 2e.
 7. **Dev set:** for example, samples 00–04 (not in the series) or one patch. Fix this before any
    statistic.
 
-## Data needed (not downloaded)
+## Data on the VM (2026-12-09)
+
+- **Location:** `~/data/google_qec/72q/google_72Q_surface_code_d3_d5_set1/`, extracted with Python
+  `zipfile`, which checks CRCs.
+  - All 18,903 files are present with sizes matching the zip (30.56 GB).
+  - The zip (`set1_c2.zip`, 11.2 GB) was deleted afterwards. 17 GB is free.
+- **Contents:** all 21 samples (not only 05–20), 3,780 runs. Each run has `circuit_ideal.stim`,
+  `circuit_noisy_si1000.stim`, `detection_events.b8`, `sweep_bits.b8` and `metadata.json`,
+  plus the README and its two images.
+- **Not included:** `measurements.b8`, `obs_flips_actual.b8` and `decoding_results/`.
+  - Without measurements, the m2d recompute (check c below) cannot be run.
+  - Without `obs_flips_actual.b8`, logical errors cannot be computed. C2 is about detector rates,
+    so that is not needed.
+
+## Structure checks on the C2 subset (2026-12-09; no rate statistics)
+
+Script: `scripts/c2_structure.py`, output in `notes/c2_structure_set1.txt`. All 3,780 runs were checked.
+
+**a. Same 180 runs in every sample: yes.**
+- Each of the 21 samples (`sample_00`–`sample_20`) holds the same 180 (patch, basis, rounds) runs:
+  - patches `d3_at_q3_5, d3_at_q5_3, d3_at_q5_5, d3_at_q5_7, d3_at_q7_5, d5_at_q5_5`
+  - bases X and Z
+  - rounds 1, 10, 13, 30, 50, …, 250
+- **Files:** no run is missing a file, and there are no extra files.
+- **Metadata:** every `metadata.json` matches its folder (basis, rounds, distance) and says
+  50,000 shots.
+- **Circuits:** `circuit_ideal.stim` is **byte-identical across all 21 samples** for each of the
+  180 configurations (sha256). So the same circuit was run at every time point.
+
+**b. Sweep bits: yes, contiguous 5,000-shot blocks as in 105Q.**
+- **Blocks:** every run (3,780/3,780) has exactly 10 contiguous blocks of 5,000 shots, at rows
+  0–4999, …, 45000–49999.
+- **Order:** each block is immediately followed by its bitwise complement, so the order is
+  A, ~A, B, ~B, …, E, ~E.
+- **Patterns redrawn per run:** all 3,780 block sequences are distinct.
+- **Repeated patterns:** 118 runs, all d=3 (3.7% of 3,150), have fewer than 10 distinct patterns
+  (117 with 8 and 1 with 6), because a 9-bit pattern pair came up more than once by chance.
+  No d=5 run does. The block and complement structure holds in all of them.
+- **Consequence:** C1's half-block design (no window crosses an init-pattern block) carries over
+  to 72Q unchanged.
+
+**c. Detection events vs the circuit: consistent, but the m2d recompute was not possible.**
+- **Not run:** recomputing detection events from measurements (stim m2d), as was done for 105Q,
+  needs `measurements.b8`, which the subset does not contain.
+- **Checked instead, against each run's own `circuit_ideal.stim`:**
+  - `detection_events.b8` holds exactly 50,000 × ⌈n_det / 8⌉ bytes in 3,780/3,780 runs.
+    For these circuits n_det = 8r (d=3) and 24r (d=5), so every row has the circuit's detector
+    count with no padding.
+  - The frozen C1 interior-layer mapping passes for all 180 configurations: each interior
+    detector is `DETECTOR(x, y, t, x, y, t-1)` and each interior layer holds every ancilla exactly
+    once.
+  - There are r − 1 interior layers in every run, so the C1 counting code applies unchanged.
+- **To complete the check:** fetch `measurements.b8` for one run per patch. The suggested runs are
+  `sample_05/<patch>/Z/r13`: five d=3 files of 0.39–0.45 MB compressed (0.75 MB raw) and one
+  d=5 file of 1.78 MB compressed (2.15 MB raw), about 3.8 MB in total.
+  - Put them in their run folders and rerun `scripts/c2_structure.py`. Its step 5 runs m2d on any
+    run that has `measurements.b8`.
+
+These checks do not change the verdict below. They remove the within-run-structure item from the
+list of open questions.
+
+## Data originally estimated as needed (2026-12-08, before the subset arrived)
 
 | files for samples 05–20 (2,880 runs) | compressed | uncompressed |
 |---|---|---|

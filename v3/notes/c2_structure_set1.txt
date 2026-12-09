@@ -1,0 +1,16 @@
+1. samples: 21 (sample_00 .. sample_20); runs: 3780
+   runs per sample: {180: 21}; identical run set in every sample: True
+   patches: ['d3_at_q3_5', 'd3_at_q5_3', 'd3_at_q5_5', 'd3_at_q5_7', 'd3_at_q7_5', 'd5_at_q5_5']; bases: ['X', 'Z']; rounds: [1, 10, 13, 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250]
+   runs missing any of ('circuit_ideal.stim', 'circuit_noisy_si1000.stim', 'detection_events.b8', 'sweep_bits.b8', 'metadata.json'): 0 []
+   other files present in run dirs: none
+   metadata.json mismatching dir or shots != 50000: 0 []
+2. configurations: 180; circuit_ideal.stim differs across samples in 0 []
+3. detection_events.b8 size == 50000 * ceil(n_det/8) of own circuit: 3780/3780 []
+   C1 interior-layer mapping passes (each interior layer has every ancilla once): 180/180 configurations []
+   interior layers == rounds - 1: 3780/3780 []
+4. sweep blocks (n_blocks, block_lengths, distinct_patterns, complement_pairs): n_runs
+   (10, (5000,), 10, True): 3662
+   (10, (5000,), 8, True): 117
+   (10, (5000,), 6, True): 1
+   distinct block sequences: 3780 / 3780
+5. runs with measurements.b8: 0
