@@ -1,0 +1,7 @@
+  d=3: SE_fp (C1, median over (run, ancilla)) = 0.005437; median over units of pooled rate = 0.005458
+  d=3: 10/50 repeats, 3s
+  d=3: 20/50 repeats, 7s
+  d=3: 30/50 repeats, 10s
+  d=3: 40/50 repeats, 13s
+  d=3: 50/50 repeats, 15s
+wrote /home/chahat/drift/v3/results/c2/check_d3.json
