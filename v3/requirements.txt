@@ -1,9 +1,23 @@
 # v3 environment (uv venv, Python 3.11). Install: uv pip install -r requirements.txt
-numpy==2.4.6
-stim==1.16.0
-remotezip==0.12.6
-requests==2.34.2
+# pymatching added 2026-12-10 for C3 (pinned to the root venv's 2.4.0); the rest are its dependencies.
 certifi==2026.11.20
 charset-normalizer==3.5.3
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
 idna==3.21
+kiwisolver==1.5.1
+matplotlib==3.11.2
+networkx==3.6.1
+numpy==2.4.6
+packaging==26.4
+pillow==13.0.0
+pymatching==2.4.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+remotezip==0.12.6
+requests==2.34.2
+scipy==1.17.1
+stim==1.16.0
+tzdata==2026.6
 urllib3==2.8.0

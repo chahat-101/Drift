@@ -1,0 +1,2 @@
+inventory: {'runs': 3780, 'obs_ok': 3780, 'rl_ok': 3780, 'si_ok': 3780, 'extra_pathways': 0}
+wrote /home/chahat/drift/v3/results/c3/feas_dems.json (49s)
