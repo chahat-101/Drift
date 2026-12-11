@@ -1,0 +1,39 @@
+{
+ "chosen": {
+  "d3": {
+   "pool": true,
+   "lam": 0.0
+  },
+  "d5": {
+   "pool": true,
+   "lam": 0.5
+  }
+ },
+ "rule": "lowest total dev logical errors (samples 00-04, all evaluation runs), per distance",
+ "grid": [
+  [
+   false,
+   0.0
+  ],
+  [
+   false,
+   0.25
+  ],
+  [
+   false,
+   0.5
+  ],
+  [
+   true,
+   0.0
+  ],
+  [
+   true,
+   0.25
+  ],
+  [
+   true,
+   0.5
+  ]
+ ]
+}
