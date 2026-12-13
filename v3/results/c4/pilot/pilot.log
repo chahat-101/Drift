@@ -1,0 +1,44 @@
+cpu graphs/s per worker {10: 76429, 30: 54089, 50: 33544, 70: 23819}
+tf32 False B 2048 joint step 0.604 s, 13555 shots/s, mem 6.1 GB {10: 66327, 30: 18651, 50: 10757, 70: 7493}
+tf32 False B 4096 joint step 1.294 s, 12658 shots/s, mem 12.1 GB {10: 59332, 30: 17817, 50: 10287, 70: 7129}
+OOM at B 8192 tf32 False
+tf32 True B 2048 joint step 0.443 s, 18481 shots/s, mem 6.1 GB {10: 91271, 30: 25658, 50: 14600, 70: 10264}
+tf32 True B 4096 joint step 0.948 s, 17286 shots/s, mem 12.1 GB {10: 78854, 30: 23307, 50: 13672, 70: 9745}
+OOM at B 8192 tf32 True
+step 256 shots 2.1e+06 t 114s wait 102s r10=0.0737 r30=0.1923 r50=0.2836 r70=0.3475
+step 512 shots 4.19e+06 t 230s wait 204s r10=0.0578 r30=0.1588 r50=0.2271 r70=0.2857
+step 768 shots 6.29e+06 t 347s wait 305s r10=0.0415 r30=0.1172 r50=0.1774 r70=0.2289
+step 1024 shots 8.39e+06 t 463s wait 407s r10=0.0365 r30=0.1072 r50=0.1637 r70=0.2112
+step 1280 shots 1.05e+07 t 580s wait 509s r10=0.0357 r30=0.1012 r50=0.1552 r70=0.1994
+step 1536 shots 1.26e+07 t 696s wait 611s r10=0.0354 r30=0.0998 r50=0.1519 r70=0.1982
+step 1792 shots 1.47e+07 t 813s wait 713s r10=0.0350 r30=0.0988 r50=0.1490 r70=0.1978
+step 2048 shots 1.68e+07 t 930s wait 815s r10=0.0324 r30=0.0969 r50=0.1435 r70=0.1911
+step 2304 shots 1.89e+07 t 1046s wait 916s r10=0.0328 r30=0.0980 r50=0.1431 r70=0.1867
+step 2560 shots 2.1e+07 t 1163s wait 1018s r10=0.0314 r30=0.0936 r50=0.1424 r70=0.1870
+step 2816 shots 2.31e+07 t 1280s wait 1120s r10=0.0308 r30=0.0944 r50=0.1416 r70=0.1845
+step 3072 shots 2.52e+07 t 1396s wait 1222s r10=0.0316 r30=0.0931 r50=0.1404 r70=0.1832
+step 3328 shots 2.73e+07 t 1513s wait 1324s r10=0.0316 r30=0.0927 r50=0.1401 r70=0.1809
+step 3584 shots 2.94e+07 t 1629s wait 1426s r10=0.0316 r30=0.0924 r50=0.1401 r70=0.1794
+step 3840 shots 3.15e+07 t 1746s wait 1528s r10=0.0326 r30=0.0948 r50=0.1408 r70=0.1820
+step 4096 shots 3.36e+07 t 1863s wait 1629s r10=0.0312 r30=0.0907 r50=0.1406 r70=0.1784
+step 4352 shots 3.57e+07 t 1979s wait 1731s r10=0.0309 r30=0.0912 r50=0.1405 r70=0.1791
+step 4608 shots 3.77e+07 t 2096s wait 1833s r10=0.0314 r30=0.0926 r50=0.1376 r70=0.1785
+step 4864 shots 3.98e+07 t 2212s wait 1935s r10=0.0306 r30=0.0930 r50=0.1394 r70=0.1769
+step 5120 shots 4.19e+07 t 2329s wait 2037s r10=0.0308 r30=0.0908 r50=0.1378 r70=0.1779
+step 5376 shots 4.4e+07 t 2446s wait 2139s r10=0.0307 r30=0.0910 r50=0.1356 r70=0.1761
+step 5632 shots 4.61e+07 t 2563s wait 2241s r10=0.0312 r30=0.0920 r50=0.1378 r70=0.1762
+step 5888 shots 4.82e+07 t 2679s wait 2343s r10=0.0306 r30=0.0916 r50=0.1379 r70=0.1781
+step 6144 shots 5.03e+07 t 2796s wait 2445s r10=0.0307 r30=0.0899 r50=0.1364 r70=0.1787
+r10 sim: gnn 0.0310 pm 0.0382 | real: gnn 0.0547 RL:sample_04 0.0593 SI 0.0651 CF:1:0.0 0.0629 G_RL 0.0559
+r30 sim: gnn 0.0884 pm 0.1101 | real: gnn 0.1440 RL:sample_04 0.1542 SI 0.1695 CF:1:0.0 0.1659 G_RL 0.1464
+r50 sim: gnn 0.1389 pm 0.1696 | real: gnn 0.2124 RL:sample_04 0.2261 SI 0.2415 CF:1:0.0 0.2382 G_RL 0.2145
+r70 sim: gnn 0.1827 pm 0.2186 | real: gnn 0.2814 RL:sample_04 0.2994 SI 0.3121 CF:1:0.0 0.3092 G_RL 0.2867
+wrote /home/chahat/drift/v3/results/c4/pilot/pilot.json
+cpu graphs/s per worker {10: 24802, 30: 15847, 50: 9744, 70: 6669}
+tf32 False B 2048 joint step 1.084 s, 7555 shots/s, mem 7.9 GB {10: 37299, 30: 10586, 50: 6015, 70: 4223}
+tf32 False B 4096 joint step 2.155 s, 7604 shots/s, mem 15.8 GB {10: 34099, 30: 10125, 50: 5982, 70: 4313}
+OOM at B 8192 tf32 False
+tf32 True B 2048 joint step 0.829 s, 9884 shots/s, mem 7.9 GB {10: 48601, 30: 13547, 50: 7758, 70: 5444}
+tf32 True B 4096 joint step 1.736 s, 9438 shots/s, mem 15.8 GB {10: 42265, 30: 12513, 50: 7281, 70: 5351}
+OOM at B 8192 tf32 True
+wrote /home/chahat/drift/v3/results/c4/pilot/throughput_d5_at_q5_5.json

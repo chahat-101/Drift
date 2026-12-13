@@ -14,6 +14,8 @@ B. Optional (--modular PKG): the modular GNN-RNN of Lange et al. 2026 (github.co
 Shots are simulated from sample_04's RL-prior DEM (dev). No real outcome is read.
 
   ENV/bin/python -I scripts/c4_gnn_bench.py [--modular PATH_TO_PKG]  ->  results/c4/gnn_bench_cpu.json
+  GPU (C4 env + torch_cluster for torch 2.7.0+cu126; TF32 on):
+  ENV/bin/python -I scripts/c4_gnn_bench.py --device cuda --batch 2048  ->  results/c4/gnn_bench_cuda_B2048.json
 """
 import argparse
 import json
@@ -65,38 +67,42 @@ def coords_types(dem, basis):
     return xyt, typ
 
 
-def graphs(det, xyt, typ, fp):
+def graphs(det, xyt, typ, fp, device="cpu"):
     shot, idx = np.nonzero(det)
     x = np.column_stack([typ[idx], 1 - typ[idx], xyt[idx], fp[idx]]).astype(np.float32)
-    x = torch.from_numpy(x)
-    batch = torch.from_numpy(shot)
+    x = torch.from_numpy(x).to(device)
+    batch = torch.from_numpy(shot).to(device)
     pos = x[:, 2:5]
     ei = knn_graph(pos, 10, batch=batch)
     ew = 1 / ((pos[ei[0]] - pos[ei[1]]) ** 2).sum(1)
     return x, ei, batch, ew
 
 
-def bench_prr(patch, basis, r, B=2048, steps=4):
+def bench_prr(patch, basis, r, B=2048, steps=4, device="cpu"):
     rd = ROOT / CAL / patch / basis / f"r{r:02d}"
     dem = stim.DetectorErrorModel.from_file(str(rd / RL))
     xyt, typ = coords_types(dem, basis)
     sampler = dem.compile_sampler(seed=1)
     fp_det, _, _ = sampler.sample(2000)
     fp = fp_det.mean(0).astype(np.float32)                      # unpooled fingerprint, for timing only
-    model = GNN7()
+    model = GNN7().to(device)
     opt = torch.optim.Adam(model.parameters(), lr=1e-4)
+    sync = torch.cuda.synchronize if device == "cuda" else (lambda: None)
     t_build, t_step, nodes = [], [], []
     for k in range(steps + 2):
         det, obs, _ = sampler.sample(B)
         keep = det.any(1)
-        det, y = det[keep], torch.from_numpy(obs[keep].astype(np.float32))
+        det, y = det[keep], torch.from_numpy(obs[keep].astype(np.float32)).to(device)
+        sync()
         t0 = time.perf_counter()
-        x, ei, batch, ew = graphs(det, xyt, typ, fp)
+        x, ei, batch, ew = graphs(det, xyt, typ, fp, device)
+        sync()
         t1 = time.perf_counter()
         opt.zero_grad()
         loss = nn.functional.binary_cross_entropy_with_logits(model(x, ei, batch, ew), y)
         loss.backward()
         opt.step()
+        sync()
         t2 = time.perf_counter()
         if k >= 2:
             t_build.append(t1 - t0)
@@ -141,19 +147,26 @@ def bench_modular(pkg, patch, r, B=512, steps=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--modular", default=None)
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--batch", type=int, default=2048)
     a = ap.parse_args()
+    if a.device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
     torch.manual_seed(0)
     out = dict(torch=torch.__version__, threads=torch.get_num_threads(), prr={}, modular={})
     for patch in ("d3_at_q5_5", "d5_at_q5_5"):
         for r in (10, 30, 50, 70):
-            out["prr"][f"{patch}|Z|r{r}"] = res = bench_prr(patch, "Z", r)
+            out["prr"][f"{patch}|Z|r{r}"] = res = bench_prr(patch, "Z", r, B=a.batch, steps=8 if a.device == "cuda" else 4,
+                                                            device=a.device)
             print("PRR", patch, r, {k: round(v, 1) for k, v in res.items()}, flush=True)
             if a.modular:
                 out["modular"][f"{patch}|Z|r{r}"] = res = bench_modular(a.modular, patch, r)
                 print("MOD", patch, r, res, flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "gnn_bench_cpu.json").write_text(json.dumps(out, indent=1))
-    print("wrote", OUT / "gnn_bench_cpu.json")
+    name = "gnn_bench_cpu.json" if a.device == "cpu" else f"gnn_bench_{a.device}_B{a.batch}.json"
+    (OUT / name).write_text(json.dumps(out, indent=1))
+    print("wrote", OUT / name)
 
 
 if __name__ == "__main__":

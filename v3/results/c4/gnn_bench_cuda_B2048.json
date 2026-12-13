@@ -1,0 +1,55 @@
+{
+ "torch": "2.7.0+cu126",
+ "threads": 4,
+ "prr": {
+  "d3_at_q5_5|Z|r10": {
+   "graphs_per_s_step": 72937.4340700761,
+   "graphs_per_s_build": 806040.8987087468,
+   "nodes_per_graph": 5.846360804794488,
+   "nodes_per_s": 426418.55574957497
+  },
+  "d3_at_q5_5|Z|r30": {
+   "graphs_per_s_step": 16729.384910139303,
+   "graphs_per_s_build": 371023.2306080632,
+   "nodes_per_graph": 17.72283935546875,
+   "nodes_per_s": 296492.2012782019
+  },
+  "d3_at_q5_5|Z|r50": {
+   "graphs_per_s_step": 9878.041184143362,
+   "graphs_per_s_build": 244435.64280203666,
+   "nodes_per_graph": 29.66259765625,
+   "nodes_per_s": 293008.36127711186
+  },
+  "d3_at_q5_5|Z|r70": {
+   "graphs_per_s_step": 7027.280052140723,
+   "graphs_per_s_build": 153140.1641154277,
+   "nodes_per_graph": 41.8057861328125,
+   "nodes_per_s": 293780.9669551745
+  },
+  "d5_at_q5_5|Z|r10": {
+   "graphs_per_s_step": 18126.012944763046,
+   "graphs_per_s_build": 371553.2786474837,
+   "nodes_per_graph": 16.465130141145963,
+   "nodes_per_s": 298447.1620756199
+  },
+  "d5_at_q5_5|Z|r30": {
+   "graphs_per_s_step": 5776.339361471456,
+   "graphs_per_s_build": 115417.45261259207,
+   "nodes_per_graph": 50.8538818359375,
+   "nodes_per_s": 293749.2793325441
+  },
+  "d5_at_q5_5|Z|r50": {
+   "graphs_per_s_step": 3452.507183070163,
+   "graphs_per_s_build": 68698.4225123318,
+   "nodes_per_graph": 85.10491943359375,
+   "nodes_per_s": 293825.3456590899
+  },
+  "d5_at_q5_5|Z|r70": {
+   "graphs_per_s_step": 2420.2132376025916,
+   "graphs_per_s_build": 50154.47418873692,
+   "nodes_per_graph": 119.96405029296875,
+   "nodes_per_s": 290338.58255546604
+  }
+ },
+ "modular": {}
+}

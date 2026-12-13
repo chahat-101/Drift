@@ -1,0 +1,9 @@
+# C4 GPU environment (separate from the v3 venv; the v3 venv stays torch-free).
+# python 3.11; torch from https://download.pytorch.org/whl/cu126
+torch==2.7.0
+torch_geometric==2.6.1
+stim==1.15.0
+pymatching==2.4.0
+numpy==2.2.6
+scipy
+# Modular GNN-RNN decoder code: github.com/LangeMoritz/modular-gnn-rnn-decoder @ 458210ac74ed0047760b8789c169e6b9eff732b8
